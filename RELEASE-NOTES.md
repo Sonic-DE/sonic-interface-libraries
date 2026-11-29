@@ -17,7 +17,7 @@ The foundation SonicDE's desktop shell is built on: it draws your panels, widget
 
 ## 6.8.0 (2026-10-20)
 
-- Behind the scenes: internal code tidy-up, updated to build against SonicDE 6.8.0 and a version number update.
+- Behind the scenes: a small code cleanup.
 
 ## 6.7.5.1 (2026-09-14)
 
@@ -26,7 +26,6 @@ The foundation SonicDE's desktop shell is built on: it draws your panels, widget
 ## 6.7.5 (2026-09-12)
 
 - Fewer legacy compatibility packages are needed: SonicDE's desktop no longer depends on the old Plasma and Qt 5 support libraries.
-- Behind the scenes: version number update.
 
 ## 6.7.4.1 (2026-08-25)
 
