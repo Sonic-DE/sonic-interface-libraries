@@ -138,6 +138,7 @@ private:
     mutable WindowTextureProvider *m_textureProvider = nullptr;
 #if HAVE_XCB_COMPOSITE
     xcb_pixmap_t pixmapForWindow();
+    bool windowToTextureImage(WindowTextureProvider *textureProvider);
     static std::optional<bool> s_hasPixmapExtension;
     bool m_openGLFunctionsResolved = false;
     uint8_t m_damageEventBase = 0;

@@ -563,6 +563,9 @@ void WindowThumbnail::windowToTexture(WindowTextureProvider *textureProvider)
     }
 #endif // HAVE_EGL
     if (fallbackToIcon) {
+        fallbackToIcon = !windowToTextureImage(textureProvider);
+    }
+    if (fallbackToIcon) {
         // just for safety to not crash
         iconToTexture(textureProvider);
     }
@@ -587,6 +590,39 @@ xcb_pixmap_t WindowThumbnail::pixmapForWindow()
         return XCB_PIXMAP_NONE;
     }
     return pix;
+}
+
+// When GLX and EGL can't bind the pixmap (Vulkan, llvmpipe), copy its pixels.
+bool WindowThumbnail::windowToTextureImage(WindowTextureProvider *textureProvider)
+{
+    xcb_connection_t *c = qGuiApp->nativeInterface<QNativeInterface::QX11Application>()->connection();
+    QScopedPointer<xcb_get_geometry_reply_t, QScopedPointerPodDeleter> geo(xcb_get_geometry_reply(c, xcb_get_geometry_unchecked(c, m_pixmap), nullptr));
+    if (geo.isNull() || (geo->depth != 24 && geo->depth != 32)) {
+        return false;
+    }
+    const auto order = QSysInfo::ByteOrder == QSysInfo::LittleEndian ? XCB_IMAGE_ORDER_LSB_FIRST : XCB_IMAGE_ORDER_MSB_FIRST;
+    if (xcb_get_setup(c)->image_byte_order != order) {
+        return false;
+    }
+    auto cookie = xcb_get_image_unchecked(c, XCB_IMAGE_FORMAT_Z_PIXMAP, m_pixmap, 0, 0, geo->width, geo->height, ~0u);
+    xcb_get_image_reply_t *reply = xcb_get_image_reply(c, cookie, nullptr);
+    if (!reply) {
+        return false;
+    }
+    if (xcb_get_image_data_length(reply) != geo->width * geo->height * 4) {
+        free(reply);
+        return false;
+    }
+    const QImage image(xcb_get_image_data(reply),
+                       geo->width,
+                       geo->height,
+                       geo->width * 4,
+                       geo->depth == 32 ? QImage::Format_ARGB32_Premultiplied : QImage::Format_RGB32,
+                       free,
+                       reply);
+    textureProvider->setTexture(window()->createTextureFromImage(image));
+    resetDamaged();
+    return true;
 }
 
 #if HAVE_GLX
