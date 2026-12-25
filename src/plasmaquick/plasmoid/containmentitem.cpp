@@ -10,7 +10,6 @@
 
 #include "appletquickitem_p.h"
 #include "containmentitem.h"
-#include "debug_p.h"
 #include "dropmenu.h"
 #include "sharedqmlengine.h"
 #include "wallpaperitem.h"
@@ -29,9 +28,8 @@
 #include <KLocalizedString>
 #include <KNotification>
 #include <KUrlMimeData>
-#include <QDebug>
-#include <QLoggingCategory>
 #include <QMimeDatabase>
+#include <Sonic/Logging/Log>
 
 #include <KIO/DropJob>
 #include <KIO/MimetypeJob>
@@ -108,10 +106,10 @@ void ContainmentItem::init()
                         setProperty("toolBox", QVariant::fromValue(toolBoxObject));
                     }
                 } else {
-                    qCWarning(LOG_PLASMAQUICK) << "Could not load toolbox package." << pkg.path();
+                    sonicWarning() << "Could not load toolbox package." << pkg.path();
                 }
             } else {
-                qCWarning(LOG_PLASMAQUICK) << "Toolbox not loading, toolbox package is either invalid or disabled.";
+                sonicWarning() << "Toolbox not loading, toolbox package is either invalid or disabled.";
             }
         }
     }
@@ -354,7 +352,7 @@ void ContainmentItem::processMimeData(QMimeData *mimeData, int x, int y, KIO::Dr
 
     // const QMimeData *mimeData = data;
 
-    qCDebug(LOG_PLASMAQUICK) << "Arrived mimeData" << mimeData->urls() << mimeData->formats() << "at" << x << ", " << y;
+    sonicDebug() << "Arrived mimeData" << mimeData->urls() << mimeData->formats() << "at" << x << ", " << y;
 
     // Catch drops from a Task Manager and convert to usable URL.
     if (!mimeData->hasUrls() && mimeData->hasFormat(QStringLiteral("text/x-orgkdeplasmataskmanager_taskurl"))) {
@@ -396,7 +394,7 @@ void ContainmentItem::processMimeData(QMimeData *mimeData, int x, int y, KIO::Dr
         QString data = QString::fromUtf8(mimeData->data(QStringLiteral("text/x-plasmoidservicename")));
         const QStringList appletNames = data.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
         for (const QString &appletName : appletNames) {
-            qCDebug(LOG_PLASMAQUICK) << "adding" << appletName;
+            sonicDebug() << "adding" << appletName;
             metaObject()->invokeMethod(this,
                                        "createApplet",
                                        Qt::QueuedConnection,
@@ -406,7 +404,7 @@ void ContainmentItem::processMimeData(QMimeData *mimeData, int x, int y, KIO::Dr
         }
         delete m_dropMenu.data();
     } else if (mimeData->hasUrls()) {
-        qCDebug(LOG_PLASMAQUICK) << "urls" << mimeData->urls();
+        sonicDebug() << "urls" << mimeData->urls();
         // TODO: collect the mimetypes of available script engines and offer
         //      to create widgets out of the matching URLs, if any
         const QList<QUrl> urls = KUrlMimeData::urlsFromMimeData(mimeData);
@@ -455,7 +453,7 @@ void ContainmentItem::processMimeData(QMimeData *mimeData, int x, int y, KIO::Dr
                 pluginFormats.insert(plugin.pluginId(), format);
             }
         }
-        // qDebug() << "Mimetype ..." << formats << seenPlugins.keys() << pluginFormats.values();
+        // sonicDebug() << "Mimetype ..." << formats << seenPlugins.keys() << pluginFormats.values();
 
         QString selectedPlugin;
 
@@ -515,18 +513,18 @@ void ContainmentItem::clearDataForMimeJob(KIO::Job *job)
 void ContainmentItem::dropJobResult(KJob *job)
 {
     if (job->error()) {
-        qCDebug(LOG_PLASMAQUICK) << "ERROR" << job->error() << ' ' << job->errorString();
+        sonicDebug() << "ERROR" << job->error() << ' ' << job->errorString();
         clearDataForMimeJob(dynamic_cast<KIO::Job *>(job));
     }
 }
 
 void ContainmentItem::mimeTypeRetrieved(KIO::Job *job, const QString &mimetype)
 {
-    qCDebug(LOG_PLASMAQUICK) << "Mimetype Job returns." << mimetype;
+    sonicDebug() << "Mimetype Job returns." << mimetype;
 
     KIO::TransferJob *tjob = dynamic_cast<KIO::TransferJob *>(job);
     if (!tjob) {
-        qCDebug(LOG_PLASMAQUICK) << "job should be a TransferJob, but isn't";
+        sonicDebug() << "job should be a TransferJob, but isn't";
         clearDataForMimeJob(job);
         return;
     }
@@ -540,13 +538,13 @@ void ContainmentItem::mimeTypeRetrieved(KIO::Job *job, const QString &mimetype)
     QList<KPluginMetaData> appletList = Plasma::PluginLoader::self()->listAppletMetaDataForUrl(tjob->url());
     if (mimetype.isEmpty() && appletList.isEmpty()) {
         clearDataForMimeJob(job);
-        qCDebug(LOG_PLASMAQUICK) << "No applets found matching the url (" << tjob->url() << ") or the mimetype (" << mimetype << ")";
+        sonicDebug() << "No applets found matching the url (" << tjob->url() << ") or the mimetype (" << mimetype << ")";
         return;
     } else {
-        qCDebug(LOG_PLASMAQUICK) << "Received a suitable dropEvent at global" << m_dropMenu->globalDropPoint() << "local" << sceneDropPoint;
-        qCDebug(LOG_PLASMAQUICK) << "Bailing out. Cannot find associated dropEvent related to the TransferJob";
+        sonicDebug() << "Received a suitable dropEvent at global" << m_dropMenu->globalDropPoint() << "local" << sceneDropPoint;
+        sonicDebug() << "Bailing out. Cannot find associated dropEvent related to the TransferJob";
 
-        qCDebug(LOG_PLASMAQUICK) << "Creating menu for: " << mimetype;
+        sonicDebug() << "Creating menu for: " << mimetype;
 
         appletList << Plasma::PluginLoader::self()->listAppletMetaDataForMimeType(mimetype);
 
@@ -836,7 +834,7 @@ void ContainmentItem::mousePressEvent(QMouseEvent *event)
             }
         }
     }
-    // qDebug() << "Invoking menu for applet" << applet;
+    // sonicDebug() << "Invoking menu for applet" << applet;
 
     if (!m_contextMenu) {
         m_contextMenu.reset(new QMenu);
@@ -1005,13 +1003,13 @@ void ContainmentItem::addAppletActions(QMenu *desktopMenu, Plasma::Applet *apple
     if (m_containment->immutability() == Plasma::Types::Mutable
         && (m_containment->containmentType() != Plasma::Containment::Type::Panel || m_containment->isUserConfiguring())) {
         QAction *closeApplet = applet->internalAction(QStringLiteral("remove"));
-        // qDebug() << "checking for removal" << closeApplet;
+        // sonicDebug() << "checking for removal" << closeApplet;
         if (closeApplet) {
             if (!desktopMenu->isEmpty()) {
                 desktopMenu->addSeparator();
             }
 
-            // qDebug() << "adding close action" << closeApplet->isEnabled() << closeApplet->isVisible();
+            // sonicDebug() << "adding close action" << closeApplet->isEnabled() << closeApplet->isVisible();
             desktopMenu->addAction(closeApplet);
         }
     }
@@ -1021,7 +1019,7 @@ void ContainmentItem::addContainmentActions(QMenu *desktopMenu, QEvent *event)
 {
     if (m_containment->corona()->immutability() != Plasma::Types::Mutable //
         && !KAuthorized::authorizeAction(QStringLiteral("plasma/containment_actions"))) {
-        // qDebug() << "immutability";
+        // sonicDebug() << "immutability";
         return;
     }
 

@@ -13,7 +13,7 @@
 #include <QStandardPaths>
 #include <kzip.h>
 
-#include <QDebug>
+#include <Sonic/Logging/Log>
 
 #include "applet.h"
 #include "pluginloader.h"
@@ -25,7 +25,7 @@ void PlasmoidPackageTest::initTestCase()
 
 void PlasmoidPackageTest::init()
 {
-    qDebug() << "PlasmoidPackage::init()";
+    sonicDebug() << "PlasmoidPackage::init()";
     m_package = QString("Package");
     m_packageRoot = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/packageRoot";
     m_defaultPackage = Plasma::PluginLoader::self()->loadPackage("Plasma/Applet");
@@ -34,14 +34,14 @@ void PlasmoidPackageTest::init()
 
 void PlasmoidPackageTest::cleanup()
 {
-    qDebug() << "cleaning up";
+    sonicDebug() << "cleaning up";
     // Clean things up.
     QDir(m_packageRoot).removeRecursively();
 }
 
 void PlasmoidPackageTest::createTestPackage(const QString &packageName)
 {
-    qDebug() << "Create test package" << m_packageRoot;
+    sonicDebug() << "Create test package" << m_packageRoot;
     QDir pRoot(m_packageRoot);
     // Create the root and package dir.
     if (!pRoot.exists()) {
@@ -50,7 +50,7 @@ void PlasmoidPackageTest::createTestPackage(const QString &packageName)
 
     // Create the package dir
     QVERIFY(QDir().mkpath(m_packageRoot + "/" + packageName));
-    qDebug() << "Created" << (m_packageRoot + "/" + packageName);
+    sonicDebug() << "Created" << (m_packageRoot + "/" + packageName);
 
     // Create the metadata.desktop file
     QFile file(m_packageRoot + "/" + packageName + "/metadata.desktop");
@@ -64,7 +64,7 @@ void PlasmoidPackageTest::createTestPackage(const QString &packageName)
     file.flush();
     file.close();
 
-    qDebug() << "OUT: " << packageName;
+    sonicDebug() << "OUT: " << packageName;
 
     // Create the ui dir.
     QVERIFY(QDir().mkpath(m_packageRoot + "/" + packageName + "/contents/ui"));
@@ -77,7 +77,7 @@ void PlasmoidPackageTest::createTestPackage(const QString &packageName)
     file.flush();
     file.close();
 
-    qDebug() << "THIS IS A PLASMOID SCRIPT THING";
+    sonicDebug() << "THIS IS A PLASMOID SCRIPT THING";
     // Now we have a minimal plasmoid package which is valid. Let's add some
     // files to it for test purposes.
 
@@ -227,8 +227,8 @@ void PlasmoidPackageTest::entryList()
 
 void PlasmoidPackageTest::createAndInstallPackage()
 {
-    qDebug() << "                   ";
-    qDebug() << "   CreateAndInstall ";
+    sonicDebug() << "                   ";
+    sonicDebug() << "   CreateAndInstall ";
     createTestPackage("plasmoid_to_package");
     const QString packagePath = m_packageRoot + '/' + "testpackage.plasmoid";
 
@@ -254,7 +254,7 @@ void PlasmoidPackageTest::createAndInstallPackage()
 
     m_defaultPackageStructure = new Plasma::PackageStructure(this);
     Plasma::Package *p = new Plasma::Package(m_defaultPackageStructure);
-    qDebug() << "Installing " << archivePath;
+    sonicDebug() << "Installing " << archivePath;
     // const QString packageRoot = "plasma/plasmoids/";
     // const QString servicePrefix = "plasma-applet-";
     KJob *job = p->install(archivePath, m_packageRoot);
@@ -266,7 +266,7 @@ void PlasmoidPackageTest::createAndInstallPackage()
 
 void PlasmoidPackageTest::packageInstalled(KJob *j)
 {
-    qDebug() << "!!!!!!!!!!!!!!!!!!!! package installed" << (j->error() == KJob::NoError);
+    sonicDebug() << "!!!!!!!!!!!!!!!!!!!! package installed" << (j->error() == KJob::NoError);
     QVERIFY(j->error() == KJob::NoError);
     // QVERIFY(p->path());
 
@@ -278,7 +278,7 @@ void PlasmoidPackageTest::packageInstalled(KJob *j)
 
 void PlasmoidPackageTest::packageUninstalled(KJob *j)
 {
-    qDebug() << "!!!!!!!!!!!!!!!!!!!!! package uninstalled";
+    sonicDebug() << "!!!!!!!!!!!!!!!!!!!!! package uninstalled";
     QVERIFY(j->error() == KJob::NoError);
 }
 

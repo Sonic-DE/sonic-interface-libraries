@@ -9,10 +9,12 @@
 
 #include "appletcontext_p.h"
 #include "containment.h"
-#include "debug_p.h"
 #include "plasmoid/containmentitem.h"
+
 #include "plasmoid/plasmoiditem.h"
 #include "sharedqmlengine.h"
+#include <QLoggingCategory>
+#include <Sonic/Logging/Log>
 
 #include <QJsonArray>
 #include <QQmlProperty>
@@ -49,7 +51,7 @@ AppletQuickItemPrivate::AppletQuickItemPrivate(AppletQuickItem *item)
             }
         }
 
-        qCDebug(LOG_PLASMAQUICK) << "Applet preload policy set to" << s_preloadPolicy;
+        sonicDebug() << "Applet preload policy set to" << s_preloadPolicy;
     }
 }
 
@@ -203,7 +205,7 @@ QQuickItem *AppletQuickItemPrivate::createCompactRepresentationItem()
 
     compactRepresentationItem = castOrDestroy<QQuickItem *>(qmlObject->createObjectFromComponent(compactRepresentation, qmlContext(q), initialProperties));
     if (!compactRepresentationItem) {
-        qCWarning(LOG_PLASMAQUICK) << "The compactRepresentation of" << applet->pluginMetaData().pluginId() << "is not an Item";
+        sonicWarning() << "The compactRepresentation of" << applet->pluginMetaData().pluginId() << "is not an Item";
         return nullptr;
     }
 
@@ -227,7 +229,7 @@ QQuickItem *AppletQuickItemPrivate::createFullRepresentationItem()
 
     fullRepresentationItem = castOrDestroy<QQuickItem *>(qmlObject->createObjectFromComponent(fullRepresentation, qmlContext(q), initialProperties));
     if (!fullRepresentationItem) {
-        qCWarning(LOG_PLASMAQUICK) << "The fullRepresentation of" << applet->pluginMetaData().pluginId() << "is not an Item";
+        sonicWarning() << "The fullRepresentation of" << applet->pluginMetaData().pluginId() << "is not an Item";
         return nullptr;
     }
 
@@ -253,7 +255,7 @@ QQuickItem *AppletQuickItemPrivate::createCompactRepresentationExpanderItem()
                                                                                                              {u"plasmoidItem"_s, QVariant::fromValue(q)},
                                                                                                          }));
     if (!compactRepresentationExpanderItem) {
-        qCWarning(LOG_PLASMAQUICK) << "The compactRepresentationExpander of" << applet->pluginMetaData().pluginId() << "is not an Item";
+        sonicWarning() << "The compactRepresentationExpander of" << applet->pluginMetaData().pluginId() << "is not an Item";
         return nullptr;
     }
 
@@ -336,7 +338,7 @@ void AppletQuickItemPrivate::preloadForExpansion()
         fullRepresentationItem->window()->create();
     }
 
-    qCDebug(LOG_PLASMAQUICK) << "Applet" << applet->title() << "loaded after" << (QDateTime::currentMSecsSinceEpoch() - time) << "msec";
+    sonicDebug() << "Applet" << applet->title() << "loaded after" << (QDateTime::currentMSecsSinceEpoch() - time) << "msec";
 }
 
 void AppletQuickItemPrivate::anchorsFillParent(QQuickItem *item, QQuickItem *parent)
@@ -612,8 +614,7 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
             errorData[QStringLiteral("compactError")] = compactReason;
         }
 
-        qCWarning(LOG_PLASMAQUICK) << "error when loading applet" << applet->pluginMetaData().pluginId()
-                                   << errorData[QStringLiteral("errors")].toVariant().toStringList();
+        sonicWarning() << "error when loading applet" << applet->pluginMetaData().pluginId() << errorData[QStringLiteral("errors")].toVariant().toStringList();
 
         qmlObject->setSource(applet->containment()->corona()->kPackage().fileUrl("appleterror"));
 
@@ -630,8 +631,7 @@ AppletQuickItem *AppletQuickItem::itemForApplet(Plasma::Applet *applet)
             item->setProperty("errorInformation", errorData);
         } else {
             // In this case the error message loaded correctly, but was not a PlasmoidItem, bail out
-            qCWarning(LOG_PLASMAQUICK) << "Applet Error message is not of type PlasmoidItem"
-                                       << applet->containment()->corona()->kPackage().fileUrl("appleterror");
+            sonicWarning() << "Applet Error message is not of type PlasmoidItem" << applet->containment()->corona()->kPackage().fileUrl("appleterror");
             return nullptr;
         }
     }
@@ -735,7 +735,7 @@ void AppletQuickItem::init()
         connect(d->applet->containment(), &Plasma::Containment::uiReadyChanged, this, [this](bool uiReady) {
             if (uiReady && d->s_preloadPolicy >= AppletQuickItemPrivate::Adaptive) {
                 const int preloadWeight = d->preloadWeight();
-                qCDebug(LOG_PLASMAQUICK) << "New Applet " << d->applet->title() << "with a weight of" << preloadWeight;
+                sonicDebug() << "New Applet " << d->applet->title() << "with a weight of" << preloadWeight;
 
                 // don't preload applets less then a certain weight
                 if (d->s_preloadPolicy >= AppletQuickItemPrivate::Aggressive || preloadWeight >= AppletQuickItemPrivate::DelayedPreloadWeight) {
@@ -747,7 +747,7 @@ void AppletQuickItem::init()
                     const int max = (100 - preloadWeight) * 100;
                     const int delay = QRandomGenerator::global()->bounded((max + 1) - min) + min;
                     QTimer::singleShot(delay, this, [this, delay]() {
-                        qCDebug(LOG_PLASMAQUICK) << "Delayed preload of " << d->applet->title() << "after" << (qreal)delay / 1000 << "seconds";
+                        sonicDebug() << "Delayed preload of " << d->applet->title() << "after" << (qreal)delay / 1000 << "seconds";
                         d->preloadForExpansion();
                     });
                 }
@@ -761,7 +761,7 @@ void AppletQuickItem::classBegin()
     QQuickItem::classBegin();
     AppletContext *ac = qobject_cast<AppletContext *>(QQmlEngine::contextForObject(this)->parentContext());
     if (!ac) {
-        qCWarning(LOG_PLASMAQUICK) << "Detected a PlasmoidItem which is not the root QML item: this is not supported.";
+        sonicWarning() << "Detected a PlasmoidItem which is not the root QML item: this is not supported.";
         return;
     }
     d->applet = ac->applet();

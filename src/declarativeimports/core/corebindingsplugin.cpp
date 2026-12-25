@@ -9,7 +9,6 @@
 
 #include "corebindingsplugin.h"
 
-#include <QDebug>
 #include <QQmlContext>
 #include <QWindow>
 

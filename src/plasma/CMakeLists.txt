@@ -36,6 +36,8 @@ target_sources(Plasma PRIVATE
     private/theme_p.cpp
     private/blureffectwatcher.cpp
 
+    sonic_logging_component.cpp
+
     plasma.h
     pluginloader.h
 
@@ -56,15 +58,6 @@ target_sources(Plasma PRIVATE
 if (Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
     set(private_code_option  "PRIVATE_CODE")
 endif()
-
-ecm_qt_declare_logging_category(Plasma
-    HEADER debug_p.h
-    IDENTIFIER LOG_PLASMA
-    CATEGORY_NAME kf.plasma.core
-    OLD_CATEGORY_NAMES org.kde.plasma
-    DESCRIPTION "Plasma Core lib"
-    EXPORT PLASMA
-)
 
 ecm_generate_export_header(Plasma
     EXPORT_FILE_NAME plasma/plasma_export.h
@@ -98,6 +91,7 @@ PRIVATE
     KF6::IconThemes
     Plasma::Activities
     KF6::Svg
+    Sonic::Logging
     ${PLASMA_EXTRA_LIBS}
 )
 

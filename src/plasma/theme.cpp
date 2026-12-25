@@ -20,10 +20,9 @@
 #include <KColorScheme>
 #include <KConfigGroup>
 #include <KWindowEffects>
-#include <QDebug>
 #include <QStandardPaths>
 
-#include "debug_p.h"
+#include <Sonic/Logging/Log>
 
 namespace Plasma
 {

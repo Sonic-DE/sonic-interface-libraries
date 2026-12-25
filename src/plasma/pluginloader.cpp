@@ -7,7 +7,6 @@
 
 #include "pluginloader.h"
 
-#include <QDebug>
 #include <QRegularExpression>
 
 #include <KConfigGroup>

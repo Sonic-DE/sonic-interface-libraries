@@ -11,7 +11,6 @@
 #include "appletquickitem.h"
 #include "tooltipdialog.h"
 
-#include <QDebug>
 #include <QQmlEngine>
 #include <QStandardPaths>
 

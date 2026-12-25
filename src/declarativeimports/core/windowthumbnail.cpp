@@ -16,6 +16,10 @@
 #include <QRunnable>
 #include <QSGImageNode>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.interface-libraries.qml.core")
+
 // X11
 #if HAVE_XCB_COMPOSITE
 #include <xcb/composite.h>
@@ -477,7 +481,7 @@ bool WindowThumbnail::xcbWindowToTextureEGL(WindowTextureProvider *textureProvid
                                                                       attribs);
 
             if (m_image == EGL_NO_IMAGE_KHR) {
-                qDebug() << "failed to create egl image";
+                sonicDebug() << "failed to create egl image";
                 return false;
             }
 
@@ -647,7 +651,7 @@ void WindowThumbnail::resolveGLXFunctions()
         m_bindTexImage = context->getProcAddress(QByteArrayLiteral("glXBindTexImageEXT"));
         m_releaseTexImage = context->getProcAddress(QByteArrayLiteral("glXReleaseTexImageEXT"));
     } else {
-        qWarning() << "couldn't resolve GLX_EXT_texture_from_pixmap functions";
+        sonicWarning() << "couldn't resolve GLX_EXT_texture_from_pixmap functions";
     }
     m_openGLFunctionsResolved = true;
 }

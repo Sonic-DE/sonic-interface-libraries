@@ -5,8 +5,6 @@
 */
 
 #include "pluginloadertest.h"
-
-#include <QDebug>
 #include <QSignalSpy>
 #include <qtest.h>
 

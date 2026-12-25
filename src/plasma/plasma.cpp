@@ -15,7 +15,7 @@
 #include <QVersionNumber>
 
 #include "containment.h"
-#include "debug_p.h"
+#include <Sonic/Logging/Log>
 
 namespace Plasma
 {
@@ -43,7 +43,7 @@ void setupPlasmaStyle(QQmlEngine *engine)
             tooltip->setParent(engine);
             engine->setProperty(toolTipProperty, QVariant::fromValue(tooltip));
         } else {
-            qCWarning(LOG_PLASMA) << "Error creating the Plasma Tooltip component:" << tooltipComponent.errors();
+            sonicWarning() << "Error creating the Plasma Tooltip component:" << tooltipComponent.errors();
         }
     }
 }

@@ -16,7 +16,6 @@
 #include <KPluginMetaData>
 #include <KSvg/ImageSet>
 
-#include <QDebug>
 #include <QHash>
 #include <QTimer>
 

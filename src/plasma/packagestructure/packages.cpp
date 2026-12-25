@@ -5,7 +5,6 @@
 */
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QFileInfo>
 
 #include <KConfigGroup>

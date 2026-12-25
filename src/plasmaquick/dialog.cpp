@@ -12,10 +12,10 @@
 #include "appletquickitem.h"
 #include "config-plasma.h"
 #include "configview.h"
-#include "debug_p.h"
 #include "dialogbackground_p.h"
 #include "dialogshadows_p.h"
 #include "quickviewsharedengine.h"
+#include <Sonic/Logging/Log>
 
 #include <QLayout>
 #include <QMenu>
@@ -31,7 +31,6 @@
 #include <KWindowEffects>
 #include <Plasma/Corona>
 
-#include <QDebug>
 #include <optional>
 
 #include <qpa/qplatformwindow_p.h>

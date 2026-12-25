@@ -6,7 +6,9 @@
 
 #include "dpitest.h"
 
-#include <QDebug>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.interface-libraries.dpitest")
 
 #include <plasma/theme.h>
 
@@ -40,7 +42,7 @@ DPITest::~DPITest()
 
 void DPITest::runMain()
 {
-    qDebug() << "DPI test runs: ";
+    sonicDebug() << "DPI test runs: ";
     exit(0);
     return;
 }

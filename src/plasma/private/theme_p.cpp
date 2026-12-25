@@ -6,7 +6,7 @@
 */
 
 #include "theme_p.h"
-#include "debug_p.h"
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QFile>
@@ -46,8 +46,8 @@ KPluginMetaData metaDataForTheme(const QString &theme)
     const QString packageBasePath =
         QSP::locate(QSP::GenericDataLocation, QLatin1String(PLASMA_RELATIVE_DATA_INSTALL_DIR "/desktoptheme/") % theme, QSP::LocateDirectory);
     if (packageBasePath.isEmpty()) {
-        qWarning(LOG_PLASMA) << "Could not locate plasma theme" << theme << "in" << PLASMA_RELATIVE_DATA_INSTALL_DIR "/desktoptheme/"
-                             << "using search path" << QSP::standardLocations(QSP::GenericDataLocation);
+        sonicWarning() << "Could not locate plasma theme" << theme << "in" << PLASMA_RELATIVE_DATA_INSTALL_DIR "/desktoptheme/" << "using search path"
+                       << QSP::standardLocations(QSP::GenericDataLocation);
         return {};
     }
     if (QFileInfo::exists(packageBasePath + QLatin1String("/metadata.json"))) {
@@ -58,11 +58,11 @@ KPluginMetaData metaDataForTheme(const QString &theme)
         for (const QString &key : cg.keyList()) {
             obj[key] = cg.readEntry(key);
         }
-        qWarning(LOG_PLASMA) << "The theme" << theme
-                             << "uses the legacy metadata.desktop. Consider contacting the author and asking them update it to use the newer JSON format.";
+        sonicWarning() << "The theme" << theme
+                       << "uses the legacy metadata.desktop. Consider contacting the author and asking them update it to use the newer JSON format.";
         return KPluginMetaData(obj, metadataPath);
     } else {
-        qCWarning(LOG_PLASMA) << "Could not locate metadata for theme" << theme;
+        sonicWarning() << "Could not locate metadata for theme" << theme;
         return {};
     }
 }
@@ -151,7 +151,7 @@ KConfigGroup &ThemePrivate::config()
 
             if (!app.isEmpty()) {
 #ifndef NDEBUG
-                // qCDebug(LOG_PLASMA) << "using theme for app" << app;
+                // sonicDebug() << "using theme for app" << app;
 #endif
                 groupName.append(QLatin1Char('-')).append(app);
             }
@@ -212,7 +212,7 @@ void ThemePrivate::settingsChanged(bool emitChanges)
     if (fixedName) {
         return;
     }
-    // qCDebug(LOG_PLASMA) << "Settings Changed!";
+    // sonicDebug() << "Settings Changed!";
     KConfigGroup cg = config();
     setThemeName(cg.readEntry("name", ThemePrivate::defaultTheme), false, emitChanges);
 }
@@ -371,7 +371,7 @@ void ThemePrivate::processBlurBehindSettings(const KSharedConfigPtr &metadata)
 void ThemePrivate::setThemeName(const QString &theme, bool writeSettings, bool emitChanged)
 {
     if (theme.isEmpty()) {
-        qCWarning(LOG_PLASMA) << "Empty theme name passed to ThemePrivate::setThemeName";
+        sonicWarning() << "Empty theme name passed to ThemePrivate::setThemeName";
         return;
     }
 
@@ -393,7 +393,7 @@ void ThemePrivate::setThemeName(const QString &theme, bool writeSettings, bool e
     const QString colorsFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
                                                       QLatin1String(PLASMA_RELATIVE_DATA_INSTALL_DIR "/desktoptheme/") % theme % QLatin1String("/colors"));
 
-    // qCDebug(LOG_PLASMA) << "we're going for..." << colorsFile << "*******************";
+    // sonicDebug() << "we're going for..." << colorsFile << "*******************";
 
     if (colorsFile.isEmpty()) {
         colors = nullptr;

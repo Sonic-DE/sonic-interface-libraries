@@ -10,7 +10,6 @@
 #include "applet.h"
 #include "configcategory_p.h"
 
-#include <QDebug>
 #include <QPointer>
 
 namespace PlasmaQuick

@@ -8,6 +8,8 @@
 
 #include <plasma.h>
 
+#include <Sonic/Logging/Log>
+
 #include <QQmlContext>
 #include <QQmlEngine>
 
@@ -47,7 +49,7 @@ void DialogQmlTest::loadAndShow()
     spy.wait();
 
     PlasmaQuick::Dialog *dialog = qobject_cast<PlasmaQuick::Dialog *>(component.beginCreate(engine.rootContext()));
-    qDebug() << component.errorString();
+    sonicDebug() << component.errorString();
     Q_ASSERT(dialog);
 
     m_dialogShown = false;

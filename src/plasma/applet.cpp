@@ -12,7 +12,6 @@
 
 #include "config-plasma.h"
 
-#include <QDebug>
 #include <QFile>
 #include <QJSEngine>
 #include <QList>
@@ -30,8 +29,8 @@
 #include "plasma.h"
 #include "pluginloader.h"
 
-#include "debug_p.h"
 #include "private/containment_p.h"
+#include <Sonic/Logging/Log>
 
 #include <cmath>
 #include <limits>
@@ -119,7 +118,7 @@ void Applet::save(KConfigGroup &g) const
         group = *d->mainConfigGroup();
     }
 
-    // qCDebug(LOG_PLASMA) << "saving" << pluginName() << "to" << group.name();
+    // sonicDebug() << "saving" << pluginName() << "to" << group.name();
     // we call the dptr member directly for locked since isImmutable()
     // also checks kiosk and parent containers
     group.writeEntry("immutability", (int)d->immutability);
@@ -163,10 +162,10 @@ void Applet::restore(KConfigGroup &group)
         setGlobalShortcut(QKeySequence(shortcutText));
         /*
         #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "got global shortcut for" << name() << "of" << QKeySequence(shortcutText);
+        // sonicDebug() << "got global shortcut for" << name() << "of" << QKeySequence(shortcutText);
         #endif
         #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "set to" << d->activationAction->objectName()
+        // sonicDebug() << "set to" << d->activationAction->objectName()
         #endif
                  << d->activationAction->globalShortcut().primary();
                  */
@@ -317,7 +316,7 @@ void Applet::constraintsEvent(Constraints constraints)
     //      without calling the Applet:: version as well, which it shouldn't need to.
     //      INSTEAD put such code into flushPendingConstraintsEvents
     Q_UNUSED(constraints)
-    // qCDebug(LOG_PLASMA) << constraints << "constraints are FormFactor: " << formFactor()
+    // sonicDebug() << constraints << "constraints are FormFactor: " << formFactor()
     //         << ", Location: " << location();
 }
 
@@ -582,7 +581,7 @@ void Applet::flushPendingConstraintsEvents()
         d->constraintsTimer.stop();
     }
 
-    // qCDebug(LOG_PLASMA) << "flushing constraints: " << d->pendingConstraints << "!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+    // sonicDebug() << "flushing constraints: " << d->pendingConstraints << "!!!!!!!!!!!!!!!!!!!!!!!!!!!";
     Constraints c = d->pendingConstraints;
     d->pendingConstraints = NoConstraint;
 

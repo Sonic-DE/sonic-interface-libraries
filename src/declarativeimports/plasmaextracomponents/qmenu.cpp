@@ -7,7 +7,6 @@
 #include "qmenu.h"
 
 #include <QApplication>
-#include <QDebug>
 #include <QQmlProperty>
 #include <QQuickItem>
 #include <QQuickRenderControl>

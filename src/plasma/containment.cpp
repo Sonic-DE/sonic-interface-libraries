@@ -14,7 +14,6 @@
 
 #include <QClipboard>
 #include <QContextMenuEvent>
-#include <QDebug>
 #include <QFile>
 #include <QMimeData>
 #include <QMimeDatabase>
@@ -31,8 +30,8 @@
 
 #include "containmentactions.h"
 #include "corona.h"
-#include "debug_p.h"
 #include "pluginloader.h"
+#include <Sonic/Logging/Log>
 
 #include "private/applet_p.h"
 
@@ -55,8 +54,8 @@ Containment::Containment(QObject *parentObject, const KPluginMetaData &data, con
         d->type = (Plasma::Containment::Type)metaEnum.keyToValue(type.toLocal8Bit().constData());
         if (d->type == Plasma::Containment::Type::NoContainment) {
             Q_ASSERT(false);
-            qCWarning(LOG_PLASMA) << "Unknown containment type requested:" << type << pluginMetaData().fileName()
-                                  << "check Plasma::Containment::Type for supported values";
+            sonicWarning() << "Unknown containment type requested:" << type << pluginMetaData().fileName()
+                           << "check Plasma::Containment::Type for supported values";
         }
     }
 }
@@ -149,11 +148,11 @@ void Containment::restore(KConfigGroup &group)
 {
     /*
     #ifndef NDEBUG
-    // qCDebug(LOG_PLASMA) << "!!!!!!!!!!!!initConstraints" << group.name() << d->type;
-    // qCDebug(LOG_PLASMA) << "    location:" << group.readEntry("location", (int)d->location);
-    // qCDebug(LOG_PLASMA) << "    geom:" << group.readEntry("geometry", geometry());
-    // qCDebug(LOG_PLASMA) << "    formfactor:" << group.readEntry("formfactor", (int)d->formFactor);
-    // qCDebug(LOG_PLASMA) << "    screen:" << group.readEntry("screen", d->screen);
+    // sonicDebug() << "!!!!!!!!!!!!initConstraints" << group.name() << d->type;
+    // sonicDebug() << "    location:" << group.readEntry("location", (int)d->location);
+    // sonicDebug() << "    geom:" << group.readEntry("geometry", geometry());
+    // sonicDebug() << "    formfactor:" << group.readEntry("formfactor", (int)d->formFactor);
+    // sonicDebug() << "    screen:" << group.readEntry("screen", d->screen);
     #endif
     */
     setLocation((Plasma::Types::Location)group.readEntry("location", (int)d->location));
@@ -172,11 +171,11 @@ void Containment::restore(KConfigGroup &group)
         KConfigGroup cfg = KConfigGroup(corona()->config(), QStringLiteral("ActionPlugins"));
         cfg = KConfigGroup(&cfg, QString::number((int)containmentType()));
 
-        // qCDebug(LOG_PLASMA) << cfg.keyList();
+        // sonicDebug() << cfg.keyList();
         if (cfg.exists()) {
             const auto keyList = cfg.keyList();
             for (const QString &key : keyList) {
-                // qCDebug(LOG_PLASMA) << "loading" << key;
+                // sonicDebug() << "loading" << key;
                 setContainmentActions(key, cfg.readEntry(key, QString()));
             }
         } else { // shell defaults
@@ -253,7 +252,7 @@ void Containment::restoreContents(KConfigGroup &group)
     // are added from left to right or top to bottom for a panel containment
     QList<KConfigGroup> appletConfigs;
     for (const QString &appletGroup : std::as_const(groups)) {
-        // qCDebug(LOG_PLASMA) << "reading from applet group" << appletGroup;
+        // sonicDebug() << "reading from applet group" << appletGroup;
         KConfigGroup appletConfig(&applets, appletGroup);
         appletConfigs.append(appletConfig);
     }
@@ -313,7 +312,7 @@ void Containment::setFormFactor(Types::FormFactor formFactor)
         return;
     }
 
-    // qCDebug(LOG_PLASMA) << "switching FF to " << formFactor;
+    // sonicDebug() << "switching FF to " << formFactor;
     d->formFactor = formFactor;
 
     updateConstraints(FormFactorConstraint);
@@ -367,7 +366,7 @@ void Containment::addApplet(Applet *applet, const QRectF &geometryHint)
 {
     if (!applet) {
 #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "adding null applet!?!";
+        // sonicDebug() << "adding null applet!?!";
 #endif
         return;
     }
@@ -378,7 +377,7 @@ void Containment::addApplet(Applet *applet, const QRectF &geometryHint)
 
 #ifndef NDEBUG
     if (d->applets.contains(applet)) {
-        // qCDebug(LOG_PLASMA) << "already have this applet!";
+        // sonicDebug() << "already have this applet!";
     }
 #endif
     Containment *currentContainment = applet->containment();

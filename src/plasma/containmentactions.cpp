@@ -11,7 +11,6 @@
 #include "private/containmentactions_p.h"
 
 #include <QContextMenuEvent>
-#include <QDebug>
 #include <QMetaEnum>
 #include <QMouseEvent>
 #include <QWheelEvent>

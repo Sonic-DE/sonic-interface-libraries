@@ -5,7 +5,6 @@
     SPDX-License-Identifier: LGPL-2.1-only WITH Qt-LGPL-exception-1.1 OR LGPL-3.0-only WITH Qt-LGPL-exception-1.1 OR LicenseRef-Qt-Commercial
 */
 
-#include <QDebug>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -16,6 +15,8 @@
 #include <QWindow>
 #include <QtTest/qtestcase.h>
 #include <quickviewsharedengine.h>
+
+#include <Sonic/Logging/Log>
 
 class QQmlDataTest : public QObject
 {
@@ -28,7 +29,7 @@ public:
     QString testFile(const QString &fileName) const
     {
         if (m_directory.isEmpty()) {
-            qFatal("QQmlDataTest::initTestCase() not called.");
+            sonicFatal() << "QQmlDataTest::initTestCase() not called.";
         }
         QString result = m_dataDirectory;
         result += QLatin1Char('/');
@@ -197,9 +198,9 @@ void QuickViewSharedEngineTest::resizemodeitem()
     view->setResizeMode(PlasmaQuick::QuickViewSharedEngine::SizeRootObjectToView);
     QCOMPARE(QSize(0, 0), view->initialSize());
     view->setSource(testFileUrl("resizemodeitem.qml"));
-    qWarning() << "bbb" << view->size();
+    sonicWarning() << "bbb" << view->size();
     view->resize(300, 300);
-    qWarning() << "ccc" << view->size();
+    sonicWarning() << "ccc" << view->size();
     item = qobject_cast<QQuickItem *>(view->rootObject());
     QVERIFY(item);
 

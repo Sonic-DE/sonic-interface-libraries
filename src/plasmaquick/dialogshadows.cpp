@@ -5,8 +5,8 @@
     SPDX-License-Identifier: LGPL-2.0-or-later
 */
 
-#include "debug_p.h"
 #include "dialogshadows_p.h"
+#include <Sonic/Logging/Log>
 
 #include <KWindowShadow>
 
@@ -254,7 +254,7 @@ void DialogShadows::Private::updateShadow(QWindow *window, KSvg::FrameSvg::Enabl
     shadow->setWindow(window);
 
     if (!shadow->create()) {
-        qCWarning(LOG_PLASMAQUICK) << "Couldn't create KWindowShadow for" << window;
+        sonicWarning() << "Couldn't create KWindowShadow for" << window;
     }
 }
 

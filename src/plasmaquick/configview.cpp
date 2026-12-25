@@ -12,16 +12,14 @@
 #include "configcategory_p.h"
 #include "configmodel.h"
 #include "corona.h"
-#include "debug_p.h"
 
-#include <QDebug>
 #include <QDir>
-#include <QLoggingCategory>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQmlFileSelector>
 #include <QQuickItem>
+#include <Sonic/Logging/Log>
 
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
@@ -72,11 +70,11 @@ ConfigViewPrivate::ConfigViewPrivate(Plasma::Applet *appl, ConfigView *view)
 void ConfigViewPrivate::init()
 {
     if (!applet) {
-        qCWarning(LOG_PLASMAQUICK) << "Null applet passed to constructor";
+        sonicWarning() << "Null applet passed to constructor";
         return;
     }
     if (!applet.data()->pluginMetaData().isValid()) {
-        qCWarning(LOG_PLASMAQUICK) << "Invalid applet passed to constructor";
+        sonicWarning() << "Invalid applet passed to constructor";
         if (applet->containment()) {
             corona = applet->containment()->corona();
         }
@@ -97,12 +95,12 @@ void ConfigViewPrivate::init()
     updateTitle();
 
     if (!applet.data()->containment()->corona()->kPackage().isValid()) {
-        qCWarning(LOG_PLASMAQUICK) << "Invalid home screen package";
+        sonicWarning() << "Invalid home screen package";
     }
     corona = applet.data()->containment()->corona();
 
     if (!corona) {
-        qCWarning(LOG_PLASMAQUICK) << "Cannot find a Corona, this should never happen!";
+        sonicWarning() << "Cannot find a Corona, this should never happen!";
         return;
     }
 
@@ -276,7 +274,7 @@ void ConfigView::setSource(const QUrl &src)
     QQmlComponent uiComponent(engine(), src);
     if (uiComponent.isError()) {
         for (const auto &error : uiComponent.errors()) {
-            qCWarning(LOG_PLASMAQUICK) << error;
+            sonicWarning() << error;
         }
     }
 

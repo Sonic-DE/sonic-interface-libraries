@@ -12,7 +12,6 @@
 
 #include <config-plasma.h>
 
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -28,9 +27,9 @@
 
 #include "containment.h"
 #include "corona.h"
-#include "debug_p.h"
 #include "pluginloader.h"
 #include "private/containment_p.h"
+#include <Sonic/Logging/Log>
 
 namespace Plasma
 {
@@ -107,7 +106,7 @@ void AppletPrivate::init(const QVariantList &args)
 
     if (!appletDescription.isValid()) {
 #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "Check your constructor! "
+        // sonicDebug() << "Check your constructor! "
         //         << "You probably want to be passing in a Service::Ptr "
         //         << "or a QVariantList with a valid storageid as arg[0].";
 #endif
@@ -163,7 +162,7 @@ void AppletPrivate::cleanUpAndDelete()
     resetConfigurationObject();
 
     if (activationAction && globalShortcutEnabled) {
-        // qCDebug(LOG_PLASMA) << "resetting global action for" << q->title() << activationAction->objectName();
+        // sonicDebug() << "resetting global action for" << q->title() << activationAction->objectName();
         KGlobalAccel::self()->removeAllShortcuts(activationAction);
     }
 
@@ -306,7 +305,7 @@ void AppletPrivate::globalShortcutChanged()
         shortcutConfig.writeEntry("global", newShortCut);
         scheduleModificationNotification();
     }
-    // qCDebug(LOG_PLASMA) << "after" << shortcut.primary() << d->activationAction->globalShortcut().primary();
+    // sonicDebug() << "after" << shortcut.primary() << d->activationAction->globalShortcut().primary();
 }
 
 QMap<QString, QAction *> AppletPrivate::defaultActions(QObject *parent)
@@ -468,7 +467,7 @@ KConfigGroup *AppletPrivate::mainConfigGroup()
     if (q->isContainment() && static_cast<Containment *>(q)->containmentType() != Containment::CustomEmbedded) {
         Corona *corona = static_cast<Containment *>(q)->corona();
         KConfigGroup containmentConfig;
-        // qCDebug(LOG_PLASMA) << "got a corona, baby?" << (QObject*)corona << (QObject*)q;
+        // sonicDebug() << "got a corona, baby?" << (QObject*)corona << (QObject*)q;
 
         if (parentApplet) {
             containmentConfig = parentApplet->config();
@@ -488,7 +487,7 @@ KConfigGroup *AppletPrivate::mainConfigGroup()
             appletConfig = c->config();
             appletConfig = KConfigGroup(&appletConfig, QStringLiteral("Applets"));
         } else {
-            qCDebug(LOG_PLASMA) << "requesting config for" << q->title() << "without a containment!";
+            sonicDebug() << "requesting config for" << q->title() << "without a containment!";
             appletConfig = KConfigGroup(KSharedConfig::openConfig(), QStringLiteral("Applets"));
         }
 

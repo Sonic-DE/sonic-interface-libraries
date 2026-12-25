@@ -15,9 +15,7 @@
 #include <KDesktopFile>
 #include <KLocalizedString>
 
-#include <QDebug>
 #include <QFile>
-#include <QLoggingCategory>
 #include <QQmlContext>
 #include <QQmlExpression>
 #include <QQmlProperty>
@@ -28,7 +26,7 @@
 #include <qabstractitemmodel.h>
 #include <qtmetamacros.h>
 
-#include "debug_p.h"
+#include <Sonic/Logging/Log>
 
 WallpaperItem::WallpaperItem(QQuickItem *parent)
     : QQuickItem(parent)
@@ -113,7 +111,7 @@ WallpaperItem *WallpaperItem::loadWallpaper(ContainmentItem *containmentItem)
     KPackage::Package pkg = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Wallpaper"));
     pkg.setPath(containmentItem->containment()->wallpaperPlugin());
     if (!pkg.isValid()) {
-        qCWarning(LOG_PLASMAQUICK) << "Error loading the wallpaper, no valid package loaded";
+        sonicWarning() << "Error loading the wallpaper, no valid package loaded";
         return nullptr;
     }
 
@@ -141,10 +139,10 @@ WallpaperItem *WallpaperItem::loadWallpaper(ContainmentItem *containmentItem)
     WallpaperItem *wallpaper = qobject_cast<WallpaperItem *>(qmlObject->rootObject());
     if (!wallpaper) {
         if (qmlObject->mainComponent() && qmlObject->mainComponent()->isError()) {
-            qCWarning(LOG_PLASMAQUICK) << "Error loading the wallpaper" << qmlObject->mainComponent()->errors();
+            sonicWarning() << "Error loading the wallpaper" << qmlObject->mainComponent()->errors();
         } else if (qmlObject->rootObject()) {
-            qCWarning(LOG_PLASMAQUICK) << "Root item of wallpaper" << containmentItem->containment()->wallpaperPlugin()
-                                       << "not a WallpaperItem instance, instead is" << qmlObject->rootObject();
+            sonicWarning() << "Root item of wallpaper" << containmentItem->containment()->wallpaperPlugin() << "not a WallpaperItem instance, instead is"
+                           << qmlObject->rootObject();
         }
         qmlObject->completeInitialization();
         delete qmlObject->rootObject();

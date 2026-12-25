@@ -7,6 +7,10 @@ remove_definitions(-DQT_NO_CAST_FROM_ASCII -DQT_STRICT_ITERATORS -DQT_NO_CAST_FR
 include(ECMMarkAsTest)
 include(ECMAddTests)
 
+add_library(plasma_autotests_logging STATIC sonic_logging_component.cpp)
+target_link_libraries(plasma_autotests_logging PUBLIC Sonic::Logging)
+link_libraries(plasma_autotests_logging)
+
 find_package(KF6Archive REQUIRED)
 find_package(Qt6 COMPONENTS QuickTest Widgets REQUIRED)
 

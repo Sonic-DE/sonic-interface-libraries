@@ -9,7 +9,6 @@
 #include <KPackage/PackageStructure>
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QDir>
 #include <QStandardPaths>
 

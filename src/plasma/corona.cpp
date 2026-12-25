@@ -10,7 +10,6 @@
 #include "corona.h"
 #include "private/corona_p.h"
 
-#include <QDebug>
 #include <QGuiApplication>
 #include <QJSEngine>
 #include <QMimeData>
@@ -23,10 +22,10 @@
 #include <cmath>
 
 #include "containment.h"
-#include "debug_p.h"
 #include "pluginloader.h"
 #include "private/applet_p.h"
 #include "private/containment_p.h"
+#include <Sonic/Logging/Log>
 
 using namespace Plasma;
 
@@ -296,7 +295,7 @@ void Corona::setImmutability(const Types::ImmutabilityType immutable)
     }
 
 #ifndef NDEBUG
-    // qCDebug(LOG_PLASMA) << "setting immutability to" << immutable;
+    // sonicDebug() << "setting immutability to" << immutable;
 #endif
     d->immutability = immutable;
     d->updateContainmentImmutability();
@@ -542,7 +541,7 @@ Containment *CoronaPrivate::addContainment(const QString &name, const QVariantLi
     QString pluginName = name;
     Containment *containment = nullptr;
 
-    // qCDebug(LOG_PLASMA) << "Loading" << name << args << id;
+    // sonicDebug() << "Loading" << name << args << id;
 
     if (pluginName.isEmpty() || pluginName == QLatin1String("default")) {
         // default to the desktop containment
@@ -662,9 +661,9 @@ QList<Plasma::Containment *> CoronaPrivate::importLayout(const KConfigGroup &con
             containmentConfig.copyTo(&realConf);
         }
 
-        // qCDebug(LOG_PLASMA) << "got a containment in the config, trying to make a" << containmentConfig.readEntry("plugin", QString()) << "from" << group;
+        // sonicDebug() << "got a containment in the config, trying to make a" << containmentConfig.readEntry("plugin", QString()) << "from" << group;
 #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "!!{} STARTUP TIME" << QTime().msecsTo(QTime::currentTime()) << "Adding Containment" << containmentConfig.readEntry("plugin",
+        // sonicDebug() << "!!{} STARTUP TIME" << QTime().msecsTo(QTime::currentTime()) << "Adding Containment" << containmentConfig.readEntry("plugin",
         // QString());
 #endif
         Containment *c = addContainment(containmentConfig.readEntry("plugin", QString()), QVariantList(), cid, -1);
@@ -676,7 +675,7 @@ QList<Plasma::Containment *> CoronaPrivate::importLayout(const KConfigGroup &con
         containmentsIds.insert(c->id());
 
 #ifndef NDEBUG
-//         qCDebug(LOG_PLASMA) << "!!{} STARTUP TIME" << QTime().msecsTo(QTime::currentTime()) << "Restored Containment" << c->pluginName();
+//         sonicDebug() << "!!{} STARTUP TIME" << QTime().msecsTo(QTime::currentTime()) << "Restored Containment" << c->pluginName();
 #endif
     }
 

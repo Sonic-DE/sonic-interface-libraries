@@ -39,6 +39,7 @@ target_link_libraries(corebindingsplugin PRIVATE
         KF6::I18nQml
         Plasma::Plasma
         Plasma::PlasmaQuick
+        Sonic::Logging
 )
 
   target_link_libraries(corebindingsplugin PRIVATE ${X11_LIBRARIES} XCB::XCB Qt6::GuiPrivate)

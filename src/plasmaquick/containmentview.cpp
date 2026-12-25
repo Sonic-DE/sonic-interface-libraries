@@ -6,17 +6,15 @@
 
 #include "containmentview.h"
 #include "configview.h"
-#include "debug_p.h"
 #include "plasmoid/containmentitem.h"
 
 #include <KPackage/Package>
-#include <QDebug>
-#include <QLoggingCategory>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QScreen>
 #include <QTimer>
+#include <Sonic/Logging/Log>
 
 namespace PlasmaQuick
 {
@@ -119,7 +117,7 @@ void ContainmentViewPrivate::setContainment(Plasma::Containment *cont)
     QQuickItem *graphicObject = AppletQuickItem::itemForApplet(containment);
 
     if (graphicObject) {
-        //         qDebug() << "using as graphic containment" << graphicObject << containment.data();
+        //         sonicDebug() << "using as graphic containment" << graphicObject << containment.data();
 
         graphicObject->setFocus(true);
         // by resizing before adding, it will avoid some resizes in most cases
@@ -132,10 +130,10 @@ void ContainmentViewPrivate::setContainment(Plasma::Containment *cont)
                 q->rootObject()->setProperty("wallpaper", QVariant::fromValue(wpGraphicObject));
             }
         } else {
-            qCWarning(LOG_PLASMAQUICK) << "Could not set containment property on rootObject";
+            sonicWarning() << "Could not set containment property on rootObject";
         }
     } else {
-        qCWarning(LOG_PLASMAQUICK) << "Containment graphic object not valid";
+        sonicWarning() << "Containment graphic object not valid";
     }
 }
 
@@ -217,10 +215,10 @@ ContainmentView::ContainmentView(Plasma::Corona *corona, QWindow *parent)
         if (info.isValid()) {
             setTranslationDomain(QStringLiteral("plasma_shell_") + info.pluginId());
         } else {
-            qCWarning(LOG_PLASMAQUICK) << "Invalid corona package metadata";
+            sonicWarning() << "Invalid corona package metadata";
         }
     } else {
-        qCWarning(LOG_PLASMAQUICK) << "Invalid home screen package";
+        sonicWarning() << "Invalid home screen package";
     }
 
     setResizeMode(ContainmentView::SizeRootObjectToView);

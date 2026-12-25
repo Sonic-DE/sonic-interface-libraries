@@ -18,7 +18,6 @@
 
 #include <KConfigLoader>
 #include <KLocalizedString>
-#include <QDebug>
 
 #include <Plasma/ContainmentActions>
 #include <Plasma/Corona>

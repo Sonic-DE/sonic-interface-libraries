@@ -25,7 +25,6 @@ include(ECMGenerateExportHeader)
 include(ECMGenerateHeaders)
 include(CMakePackageConfigHelpers)
 include(ECMSetupVersion)
-include(ECMQtDeclareLoggingCategory)
 include(KDEPackageAppTemplates)
 include(ECMGenerateQmlTypes)
 include(ECMMarkNonGuiExecutable)
@@ -65,6 +64,7 @@ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED
         ColorScheme
 )
 find_package(PlasmaActivities REQUIRED ${PROJECT_DEP_VERSION})
+find_package(SonicLogging ${KF6_MIN_VERSION} CONFIG REQUIRED)
 
     #optional features
     find_package(X11 MODULE)

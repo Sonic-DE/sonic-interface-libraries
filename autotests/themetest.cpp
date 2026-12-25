@@ -18,9 +18,10 @@
 #include <KWindowSystem>
 #include <KX11Extras>
 
-#include <config-plasma.h>
 #include <KSelectionOwner>
+#include <Sonic/Logging/Log>
 #include <array>
+#include <config-plasma.h>
 
 void ThemeTest::initTestCase()
 {
@@ -34,7 +35,7 @@ void ThemeTest::initTestCase()
     QString configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
 
     if (!QDir(configPath).mkpath(QStringLiteral("."))) {
-        qFatal("Failed to create test configuration directory.");
+        sonicFatal() << "Failed to create test configuration directory.";
     }
 
     QFile::remove(configPath);

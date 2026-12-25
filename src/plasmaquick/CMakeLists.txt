@@ -18,7 +18,6 @@ target_sources(PlasmaQuick PRIVATE
     appletcontext.cpp
     appletquickitem.cpp
     appletpopup.cpp
-    debug_p.cpp
     dialog.cpp
     dialogshadows.cpp
     containmentview.cpp
@@ -38,11 +37,11 @@ target_sources(PlasmaQuick PRIVATE
     plasmoid/containmentitem.cpp
     plasmoid/dropmenu.cpp
     plasmoid/wallpaperitem.cpp
+    sonic_logging_component.cpp
 
     appletcontext_p.h
     appletquickitem.h
     appletpopup.h
-    debug_p.h
     dialog.h
     dialogshadows_p.h
     containmentview.h
@@ -67,15 +66,6 @@ target_sources(PlasmaQuick PRIVATE
 if (Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
     set(private_code_option  "PRIVATE_CODE")
 endif()
-
-ecm_qt_declare_logging_category(PlasmaQuick
-    HEADER debug_p.h
-    IDENTIFIER LOG_PLASMAQUICK
-    CATEGORY_NAME kf.plasma.quick
-    OLD_CATEGORY_NAMES org.kde.plasmaquick
-    DESCRIPTION "Plasma Quick lib"
-    EXPORT PLASMA
-)
 
 set_target_properties(PlasmaQuick PROPERTIES
     VERSION     ${PLASMA_VERSION}
@@ -108,6 +98,7 @@ target_link_libraries(PlasmaQuick
         KF6::CoreAddons
         KF6::Package
         KF6::KIOCore
+        Sonic::Logging
         KF6::KIOWidgets
         KF6::Notifications
         KF6::Svg

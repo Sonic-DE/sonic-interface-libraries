@@ -9,7 +9,6 @@
 #include "appletcontext_p.h"
 
 #include <KLocalizedContext>
-#include <QDebug>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQmlNetworkAccessManagerFactory>
@@ -18,7 +17,7 @@
 
 #include <Plasma/Applet>
 
-#include "debug_p.h"
+#include <Sonic/Logging/Log>
 
 #include <KLocalizedQmlContext>
 
@@ -92,13 +91,13 @@ void SharedQmlEnginePrivate::errorPrint(QQmlComponent *component)
                 (error.line() > 0 ? QString(QString::number(error.line()) + QLatin1String(": ")) : QLatin1String("")) + error.description() + QLatin1Char('\n');
         }
     }
-    qWarning(LOG_PLASMAQUICK) << component->url().toString() << '\n' << errorStr;
+    sonicWarning() << component->url().toString() << '\n' << errorStr;
 }
 
 void SharedQmlEnginePrivate::beginExecute(const QUrl &source)
 {
     if (source.isEmpty()) {
-        qWarning(LOG_PLASMAQUICK) << "File name empty!";
+        sonicWarning() << "File name empty!";
     }
 
     component = std::make_unique<QQmlComponent>(m_engine.get());
@@ -114,7 +113,7 @@ void SharedQmlEnginePrivate::beginExecute(const QUrl &source)
 void SharedQmlEnginePrivate::beginExecute(QAnyStringView module, QAnyStringView type)
 {
     if (module.isEmpty() || type.isEmpty()) {
-        qWarning(LOG_PLASMAQUICK) << "No module or type specified";
+        sonicWarning() << "No module or type specified";
         return;
     }
 
@@ -256,7 +255,7 @@ void SharedQmlEngine::completeInitialization(const QVariantHash &initialProperti
     d->executionEndTimer->stop();
 
     if (!d->component) {
-        qWarning(LOG_PLASMAQUICK) << "No component for" << source();
+        sonicWarning() << "No component for" << source();
         return;
     }
 

@@ -8,9 +8,9 @@
 #include <kwindoweffects.h>
 #include <kwindowsystem.h>
 
-#include "debug_p.h"
 #include <QGuiApplication>
 #include <QScreen>
+#include <Sonic/Logging/Log>
 #include <qnamespace.h>
 #include <qtmetamacros.h>
 

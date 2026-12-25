@@ -11,7 +11,6 @@
 
 #include <KLocalizedString>
 #include <QAction>
-#include <QDebug>
 
 #include <algorithm>
 
@@ -21,8 +20,8 @@
 
 #include <plasmaactivities/info.h>
 
-#include "debug_p.h"
 #include "private/applet_p.h"
+#include <Sonic/Logging/Log>
 
 namespace Plasma
 {
@@ -92,7 +91,7 @@ void ContainmentPrivate::configChanged()
 
 void ContainmentPrivate::checkStatus(Plasma::Types::ItemStatus appletStatus)
 {
-    // qCDebug(LOG_PLASMA) << "================== "<< appletStatus << q->status();
+    // sonicDebug() << "================== "<< appletStatus << q->status();
     if (appletStatus == q->status()) {
         return;
     }
@@ -123,7 +122,7 @@ void ContainmentPrivate::containmentConstraintsEvent(Applet::Constraints constra
         return;
     }
 
-    // qCDebug(LOG_PLASMA) << "got containmentConstraintsEvent" << constraints;
+    // sonicDebug() << "got containmentConstraintsEvent" << constraints;
     if (constraints & Applet::ImmutableConstraint) {
         // update actions
         const bool unlocked = q->immutability() == Types::Mutable;
@@ -178,7 +177,7 @@ Applet *ContainmentPrivate::createApplet(const QString &name, const QVariantList
 
     if (q->immutability() != Types::Mutable && !args.contains(QVariant::fromValue(QStringLiteral("org.kde.plasma:force-create")))) {
 #ifndef NDEBUG
-        // qCDebug(LOG_PLASMA) << "addApplet for" << name << "requested, but we're currently immutable!";
+        // sonicDebug() << "addApplet for" << name << "requested, but we're currently immutable!";
 #endif
         return nullptr;
     }

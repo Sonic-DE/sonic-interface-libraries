@@ -6,7 +6,6 @@
 #include "transientplacementhint_p.h"
 #include <QSharedData>
 
-#include <QDebug>
 #include <QGuiApplication>
 #include <QScreen>
 #include <QWindow>

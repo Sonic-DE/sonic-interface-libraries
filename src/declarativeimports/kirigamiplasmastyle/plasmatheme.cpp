@@ -6,7 +6,6 @@
 
 #include "plasmatheme.h"
 #include <KIconLoader>
-#include <QDebug>
 #include <QGuiApplication>
 #include <QPalette>
 #include <QQmlContext>
